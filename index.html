@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feather's Family | Avian Care, Breeding &amp; Conservation Foundation</title>
+    <meta name="description"
+        content="Official website of Feather's Family Foundation — dedicated to avian care, ethical breeding, wildlife conservation, and animal welfare. Founded by Jayanta Hait.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Italiana&family=Inter:wght@100..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=La+Belle+Aurore&family=JetBrains+Mono:wght@100..800&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Libraries -->
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Lenis for Smooth Scrolling -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+    <!-- Three.js for WebGL -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Three.js Post-Processing (r128 examples) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+</head>
+
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <div class="header-logo">
+            <span class="header-logo-name">Feather's Family</span>
+        </div>
+        <nav class="header-nav">
+            <a href="#hero" class="header-nav-link active">
+                <span class="lang-en">Home</span>
+                <span class="lang-bn">হোম</span>
+            </a>
+            <a href="#about" class="header-nav-link">
+                <span class="lang-en">About</span>
+                <span class="lang-bn">পরিচিতি</span>
+            </a>
+            <a href="#birds-section" class="header-nav-link">
+                <span class="lang-en">Birds</span>
+                <span class="lang-bn">পাখি</span>
+            </a>
+            <a href="#rats-section" class="header-nav-link">
+                <span class="lang-en">Lab Rats</span>
+                <span class="lang-bn">ল্যাব ইঁদুর</span>
+            </a>
+            <a href="#training" class="header-nav-link">
+                <span class="lang-en">Training</span>
+                <span class="lang-bn">প্রশিক্ষণ</span>
+            </a>
+            <a href="#contact" class="header-nav-link">
+                <span class="lang-en">Contact</span>
+                <span class="lang-bn">যোগাযোগ</span>
+            </a>
+        </nav>
+        <div class="header-actions" style="display: flex; gap: 1rem; align-items: center;">
+            <a href="tel:9062833635" class="header-cta header-nav-link">
+                <span class="lang-en">Call Now</span>
+                <span class="lang-bn">কল করুন</span>
+                <svg class="header-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+        <button class="header-mobile-toggle" aria-label="Toggle Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- Intro Loader -->
+    <div class="loader">
+        <div class="loader-content">
+            <div class="loader-logo-wrap">
+                <h1 class="loader-logo">Feather's Family</h1>
+                <p class="loader-subtitle">Avian Care &amp; Conservation Foundation</p>
+            </div>
+
+            <div class="loader-bar-container">
+                <div class="loader-bar">
+                    <div class="loader-progress"></div>
+                </div>
+                <div class="loader-stats">
+                    <span class="load-percent">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <main id="app">
+        <!-- Three.js Canvas Container (Fixed Background behind content) -->
+        <div id="webgl-container"></div>
+
+        <!-- Scrollable Content under Lenis -->
+        <div id="smooth-wrapper">
+            <div id="smooth-content">
+
+                <!-- Hero Section -->
+                <section class="hero" id="hero">
+                    <div class="hero-content">
+                        <div class="hero-layout">
+                            <!-- Left Content Column -->
+                            <div class="hero-left">
+                                <!-- Greeting -->
+                                <div class="hero-greeting">
+                                    <h2 class="hero-greeting-text">
+                                        <span class="lang-en">Namaskar,</span>
+                                        <span class="lang-bn">নমস্কার,</span>
+                                    </h2>
+                                    <svg class="hero-underline" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                        <path d="M0 5 Q 50 10 100 0" fill="transparent" stroke="currentColor"
+                                            stroke-width="2" />
+                                    </svg>
+                                </div>
+                                <!-- Main Heading -->
+                                <h1 class="hero-title">
+                                    <span class="lang-en">I am <span class="gradient-text">Jayanta</span> <span class="gradient-text">Hait</span></span>
+                                    <span class="lang-bn">আমি <span class="gradient-text">জয়ন্ত</span> <span class="gradient-text">হাইত</span></span>
+                                </h1>
+                                <!-- Divider -->
+                                <div class="hero-divider"></div>
+                                <!-- Subtitle & Description -->
+                                <h3 class="hero-subtitle-label">
+                                    <span class="lang-en">Founder &amp; Director of Feather's Family</span>
+                                    <span class="lang-bn">ফেদার'স ফ্যামিলির প্রতিষ্ঠাতা ও পরিচালক</span>
+                                </h3>
+                                <div class="hero-quote">
+                                    <p class="lang-en">
+                                        Founded by <strong>Jayanta Hait</strong>, Feather's Family is dedicated to
+                                        avian care, ethical breeding, wildlife conservation, and animal welfare.
+                                        We specialize in exotic bird species and laboratory white rats.
+                                    </p>
+                                    <p class="lang-bn">
+                                        <strong>জয়ন্ত হাইত</strong>-এর প্রতিষ্ঠিত ফেদার'স ফ্যামিলি পাখির যত্ন,
+                                        নৈতিক প্রজনন, বন্যপ্রাণী সংরক্ষণ ও প্রাণী কল্যাণে নিবেদিত।
+                                        আমরা বিদেশী পাখি ও ল্যাবরেটরি সাদা ইঁদুর নিয়ে কাজ করি।
+                                    </p>
+                                </div>
+                                <!-- CTA Button -->
+                                <a class="hero-cta hover-target" href="#birds-section">
+                                    <span class="lang-en">Explore Our Work</span>
+                                    <span class="lang-bn">আমাদের কাজ</span>
+                                    <svg class="hero-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                                <!-- Stats -->
+                                <div class="hero-stats">
+                                    <div class="hero-stat">
+                                        <span class="hero-stat-num">16+</span>
+                                        <span class="hero-stat-label">
+                                            <span class="lang-en">Years Experience</span>
+                                            <span class="lang-bn">বছরের অভিজ্ঞতা</span>
+                                        </span>
+                                    </div>
+                                    <div class="hero-stat-divider"></div>
+                                    <div class="hero-stat">
+                                        <span class="hero-stat-num">50+</span>
+                                        <span class="hero-stat-label">
+                                            <span class="lang-en">Exotic Breeds</span>
+                                            <span class="lang-bn">বিদেশী প্রজাতি</span>
+                                        </span>
+                                    </div>
+                                    <div class="hero-stat-divider"></div>
+                                    <div class="hero-stat">
+                                        <span class="hero-stat-num">100%</span>
+                                        <span class="hero-stat-label">
+                                            <span class="lang-en">Welfare Focus</span>
+                                            <span class="lang-bn">কল্যাণ অঙ্গীকার</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right Image Column -->
+                            <div class="hero-right">
+                                <div class="hero-portrait-wrap">
+                                    <img class="hero-portrait" src="me.png" alt="Feather's Family — Jayanta Hait, Founder">
+                                </div>
+                                <div class="hero-floating-quote">
+                                    <svg class="hero-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z">
+                                        </path>
+                                    </svg>
+                                    <p class="lang-en">Every feather matters — committed to conservation and care since 2010.</p>
+                                    <p class="lang-bn">প্রতিটি পালক গুরুত্বপূর্ণ — ২০১০ সাল থেকে সংরক্ষণ ও যত্নে প্রতিশ্রুতিবদ্ধ।</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="scroll-prompt">
+                            <span class="scroll-text">
+                                <span class="lang-en">Scroll Down</span>
+                                <span class="lang-bn">নিচে স্ক্রোল করুন</span>
+                            </span>
+                            <div class="scroll-line"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Section -->
+                <section class="about" id="about">
+                    <div class="container">
+                        <div class="about-header">
+                            <h2 class="about-heading reveal-text">
+                                <span class="lang-en">The <span class="font-cursive">Journey</span></span>
+                                <span class="lang-bn">অভিজ্ঞতার <span class="font-cursive">পথচলা</span></span>
+                            </h2>
+                        </div>
+
+                        <div class="road-container">
+                            <div class="road-line"></div>
+                            <div class="road-progress" id="roadProgress"></div>
+
+                            <div class="road-milestone left">
+                                <div class="milestone-dot"></div>
+                                <div class="milestone-card">
+                                    <span class="milestone-year">2010</span>
+                                    <h3 class="milestone-title">
+                                        <span class="lang-en">Founding of Feather's Family</span>
+                                        <span class="lang-bn">ফেদার'স ফ্যামিলি প্রতিষ্ঠা</span>
+                                    </h3>
+                                    <p class="milestone-desc">
+                                        <span class="lang-en">Jayanta Hait founded Feather's Family with a vision to
+                                            provide ethical avian care, breed exotic birds responsibly, and promote
+                                            wildlife conservation and education.</span>
+                                        <span class="lang-bn">জয়ন্ত হাইত নৈতিক পাখি পালন, দায়িত্বশীল প্রজনন এবং
+                                            বন্যপ্রাণী সংরক্ষণ ও শিক্ষার লক্ষ্যে ফেদার'স ফ্যামিলি প্রতিষ্ঠা করেন।</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="road-milestone right">
+                                <div class="milestone-dot"></div>
+                                <div class="milestone-card">
+                                    <span class="milestone-year">2017</span>
+                                    <h3 class="milestone-title">
+                                        <span class="lang-en">Conservation & Ethics</span>
+                                        <span class="lang-bn">পাখি সংরক্ষণ ও আদর্শ</span>
+                                    </h3>
+                                    <p class="milestone-desc">
+                                        <span class="lang-en">Focused entirely on ethical breeding of exotic bird
+                                            species (excluding Indian birds to protect local wildlife).</span>
+                                        <span class="lang-bn">ভারতীয় বন্যপ্রাণী আইনকে শ্রদ্ধা জানিয়ে ভারতীয় পাখি বাদে
+                                            শুধুমাত্র বিদেশী পাখিদের আদর্শ প্রজননে বিশেষ মনোনিবেশ।</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="road-milestone left">
+                                <div class="milestone-dot"></div>
+                                <div class="milestone-card">
+                                    <span class="milestone-year">2020</span>
+                                    <h3 class="milestone-title">
+                                        <span class="lang-en">Laboratory White Rats Supply</span>
+                                        <span class="lang-bn">ল্যাবরেটরি সাদা ইঁদুর প্রজনন</span>
+                                    </h3>
+                                    <p class="milestone-desc">
+                                        <span class="lang-en">Established a hygienic, controlled environment to breed
+                                            laboratory-grade white rats for scientific research and testing.</span>
+                                        <span class="lang-bn">বৈজ্ঞানিক ও চিকিৎসা গবেষণার জন্য সম্পূর্ণ জীবাণুমুক্ত
+                                            পরিবেশে ল্যাবরেটরি মানের সাদা ইঁদুর প্রজনন ও সরবরাহ শুরু।</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="road-milestone right">
+                                <div class="milestone-dot"></div>
+                                <div class="milestone-card">
+                                    <span class="milestone-year">2023</span>
+                                    <h3 class="milestone-title">
+                                        <span class="lang-en">Training & Consulting</span>
+                                        <span class="lang-bn">প্রশিক্ষণ ও সচেতনতা</span>
+                                    </h3>
+                                    <p class="milestone-desc">
+                                        <span class="lang-en">Launched specialized training courses to educate new
+                                            aviculturists on hand-rearing, genetics, and aviary management.</span>
+                                        <span class="lang-bn">নতুন পাখি পালনকারীদের বৈজ্ঞানিক উপায়ে হ্যান্ড-ফিডিং,
+                                            জেনেটিক্স এবং খাঁচা পরিচালনার প্রশিক্ষণ দান শুরু।</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="road-milestone left">
+                                <div class="milestone-dot"></div>
+                                <div class="milestone-card">
+                                    <span class="milestone-year">Present</span>
+                                    <h3 class="milestone-title">
+                                        <span class="lang-en">Feather's Family Today</span>
+                                        <span class="lang-bn">ফেদার'স ফ্যামিলি আজ</span>
+                                    </h3>
+                                    <p class="milestone-desc">
+                                        <span class="lang-en">Feather's Family continues to grow — supporting bird keepers
+                                            worldwide, expanding conservation efforts, and advocating for ethical
+                                            animal care across all species.</span>
+                                        <span class="lang-bn">ফেদার'স ফ্যামিলি আজ বিশ্বব্যাপী পাখি পালনকারীদের সহায়তা,
+                                            সংরক্ষণ প্রচেষ্টা এবং সকল প্রজাতির জন্য নৈতিক প্রাণী যত্নের পক্ষে
+                                            সমর্থন জানিয়ে যাচ্ছে।</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Showcase — 3D Carousel -->
+                <section class="gallery-spacer" id="gallery">
+                    <div class="gallery-heading">
+                        <h2 class="gallery-heading-text">
+                            <span class="lang-en">Featured <span class="font-cursive">Showcase</span></span>
+                            <span class="lang-bn">বিশেষ <span class="font-cursive">আকর্ষণ</span></span>
+                        </h2>
+                    </div>
+                    <div class="carousel-3d" id="carousel3d">
+                        <div class="carousel-track" id="carouselTrack"></div>
+
+                        <button class="carousel-arrow carousel-arrow-prev" id="carouselPrev" aria-label="Previous">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+                        <button class="carousel-arrow carousel-arrow-next" id="carouselNext" aria-label="Next">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+
+                        <div class="carousel-footer">
+                            <div class="carousel-dots" id="carouselDots"></div>
+                            <div class="carousel-counter" id="carouselCounter">
+                                <span class="cc-current" id="ccCurrent">01</span>
+                                <span class="cc-sep">/</span>
+                                <span class="cc-total" id="ccTotal">00</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Birds Section -->
+                <section class="about" id="birds-section" style="padding-top: 4rem; padding-bottom: 2rem;">
+                    <div class="container">
+                        <div class="about-header">
+                            <h2 class="about-heading">
+                                <span class="lang-en">Exotic <span class="font-cursive">Birds</span></span>
+                                <span class="lang-bn">বিদেশী <span class="font-cursive">পাখি</span></span>
+                            </h2>
+                            <p class="lang-en text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                Breeding and selling premium healthy exotic birds. We deal in all kinds of birds except
+                                Indian birds.
+                            </p>
+                            <p class="lang-bn text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                উন্নত মানের বিদেশী পাখির বিশ্বস্ত প্রজননকারী ও বিক্রেতা। আমরা ভারতীয় বন্যপ্রাণী আইন
+                                অনুযায়ী কোনো ভারতীয় পাখি বিক্রি বা পালন করি না।
+                            </p>
+                        </div>
+
+                        <div class="category-tabs">
+                            <button class="tab-btn active" data-tag="birds_parrots">
+                                <span class="lang-en">Macaws & Parrots</span>
+                                <span class="lang-bn">ম্যাকাও ও তোতাপাখি</span>
+                            </button>
+                            <button class="tab-btn" data-tag="birds_cockatoos">
+                                <span class="lang-en">Cockatoos & Cockatiels</span>
+                                <span class="lang-bn">কাকাতুয়া ও ককাটেল</span>
+                            </button>
+                            <button class="tab-btn" data-tag="birds_conures">
+                                <span class="lang-en">Conures & Lovebirds</span>
+                                <span class="lang-bn">কনিউর ও লাভবার্ড</span>
+                            </button>
+                            <button class="tab-btn" data-tag="birds_finches">
+                                <span class="lang-en">Finches & Canaries</span>
+                                <span class="lang-bn">ফিঞ্চ ও ক্যানারি</span>
+                            </button>
+                        </div>
+
+                        <div class="carousel-3d" id="birds-carousel">
+                            <div class="carousel-track"></div>
+
+                            <button class="carousel-arrow carousel-arrow-prev" aria-label="Previous">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <button class="carousel-arrow carousel-arrow-next" aria-label="Next">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </button>
+
+                            <div class="carousel-footer">
+                                <div class="carousel-dots"></div>
+                                <div class="carousel-counter">
+                                    <span class="cc-current">01</span>
+                                    <span class="cc-sep">/</span>
+                                    <span class="cc-total">00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rats Section -->
+                <section class="about" id="rats-section" style="padding-top: 2rem; padding-bottom: 2rem;">
+                    <div class="container">
+                        <div class="about-header">
+                            <h2 class="about-heading">
+                                <span class="lang-en">Laboratory <span class="font-cursive">White Rats</span></span>
+                                <span class="lang-bn">গবেষণাগারের <span class="font-cursive">সাদা ইঁদুর</span></span>
+                            </h2>
+                            <p class="lang-en text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                Specially bred white rats with strict health and genetic control, optimized for lab
+                                testing and clinical research purposes.
+                            </p>
+                            <p class="lang-bn text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                ক্লিনিকাল ট্রায়াল এবং ল্যাব পরীক্ষার জন্য কঠোর জেনেটিক নিয়ন্ত্রণ ও স্বাস্থ্যবিধি মেনে
+                                বিশেষভাবে প্রজননকৃত।
+                            </p>
+                        </div>
+
+                        <div class="category-tabs">
+                            <button class="tab-btn active" data-tag="rats_wistar">
+                                <span class="lang-en">Wistar Rats</span>
+                                <span class="lang-bn">উইস্টার ইঁদুর</span>
+                            </button>
+                            <button class="tab-btn" data-tag="rats_sprague">
+                                <span class="lang-en">Sprague Dawley</span>
+                                <span class="lang-bn">স্প্র্যাগ ডলি</span>
+                            </button>
+                            <button class="tab-btn" data-tag="rats_long_evans">
+                                <span class="lang-en">Long-Evans</span>
+                                <span class="lang-bn">লং-ইভান্স</span>
+                            </button>
+                        </div>
+
+                        <div class="carousel-3d" id="rats-carousel">
+                            <div class="carousel-track"></div>
+
+                            <button class="carousel-arrow carousel-arrow-prev" aria-label="Previous">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <button class="carousel-arrow carousel-arrow-next" aria-label="Next">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </button>
+
+                            <div class="carousel-footer">
+                                <div class="carousel-dots"></div>
+                                <div class="carousel-counter">
+                                    <span class="cc-current">01</span>
+                                    <span class="cc-sep">/</span>
+                                    <span class="cc-total">00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Training Section -->
+                <section class="about" id="training" style="padding-top: 2rem; padding-bottom: 4rem;">
+                    <div class="container">
+                        <div class="about-header">
+                            <h2 class="about-heading">
+                                <span class="lang-en">Avian Keeping <span class="font-cursive">Training</span></span>
+                                <span class="lang-bn">পাখি পালনের <span class="font-cursive">প্রশিক্ষণ</span></span>
+                            </h2>
+                            <p class="lang-en text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                Gain expert knowledge and practical skills on bird breeding, genetics, hand-rearing, and
+                                basic healthcare from a keeper with 16+ years of experience.
+                            </p>
+                            <p class="lang-bn text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                পাখি পালন, প্রজনন পদ্ধতি এবং প্রাথমিক স্বাস্থ্য পরিচর্যা শিখুন ১২+ বছরের বাস্তব অভিজ্ঞতা
+                                থেকে।
+                            </p>
+                        </div>
+
+                        <div class="training-grid">
+                            <!-- Card 1 -->
+                            <div class="training-card">
+                                <div class="training-icon-wrap">
+                                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-.778.099-1.533.284-2.253"
+                                            stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="training-card-title">
+                                    <span class="lang-en">Bird Keeping Basics</span>
+                                    <span class="lang-bn">পাখি পালনের হাতেখড়ি</span>
+                                </h3>
+                                <p class="training-card-desc">
+                                    <span class="lang-en">Perfect for beginners. Covers nutritional diets, safe habitat
+                                        and cage design, hygiene standards, and understanding bird behaviors.</span>
+                                    <span class="lang-bn">নতুন পাখি পালকদের জন্য উপযুক্ত। পাখির খাদ্য তালিকা, নিরাপদ ও
+                                        স্বাস্থ্যসম্মত খাঁচার পরিবেশ তৈরি এবং পাখির আচরণ ও মনস্তত্ত্ব বোঝা।</span>
+                                </p>
+                                <div class="training-card-features">
+                                    <div class="training-feature">
+                                        <svg fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="lang-en">Diet Plans & Nutrition Guidance</span>
+                                        <span class="lang-bn">খাদ্য ও পুষ্টি তালিকা তৈরি</span>
+                                    </div>
+                                    <div class="training-feature">
+                                        <svg fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="lang-en">Cage Design & Sanitation</span>
+                                        <span class="lang-bn">খাঁচার পরিকাঠামো ও পরিবেশ</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="training-card">
+                                <div class="training-icon-wrap">
+                                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0A5.971 5.971 0 0 0 6 18.72m12 0v.03m-12-.03.001.031c0 .225.012.447.037.666A11.943 11.943 0 0 0 12 21c2.17 0 4.207-.576 5.963-1.584A6.06 6.06 0 0 0 18 18.722m-12 0a5.971 5.971 0 0 1 .94-3.197m0 0A5.995 5.995 0 0 1 12 12.75M12 12.75a3.375 3.375 0 1 1 0-6.75 3.375 3.375 0 0 1 0 6.75ZM21 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-3-2.25h.008v.008H18V9.75Zm-12 0h.008v.008H6V9.75Zm-3 2.25a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                                            stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="training-card-title">
+                                    <span class="lang-en">Advanced Breeding & Care</span>
+                                    <span class="lang-bn">উন্নত প্রজনন ও পরিচর্যা</span>
+                                </h3>
+                                <p class="training-card-desc">
+                                    <span class="lang-en">For experienced aviculturists. Learn incubation protocols, DNA
+                                        testing, hand-rearing chicks, and disease identification.</span>
+                                    <span class="lang-bn">অভিজ্ঞ পাখি পালকদের জন্য। ইনকিউবেশন পদ্ধতি, ডিএনএ সেক্সিং,
+                                        বাচ্চাদের কৃত্রিম উপায়ে খাওয়ানো এবং রোগ নির্ণয় ও প্রতিকার।</span>
+                                </p>
+                                <div class="training-card-features">
+                                    <div class="training-feature">
+                                        <svg fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="lang-en">Hand-rearing & Feeding Techniques</span>
+                                        <span class="lang-bn">বাচ্চা পালন ও হ্যান্ড-ফিডিং পদ্ধতি</span>
+                                    </div>
+                                    <div class="training-feature">
+                                        <svg fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="lang-en">Incubation & Breeding Mastery</span>
+                                        <span class="lang-bn">ইনকিউবেশন ও ব্রিডিং কৌশল</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section -->
+                <section class="contact" id="contact">
+                    <div class="container">
+                        <div class="contact-wrap">
+                            <h2 class="contact-title">
+                                <span class="lang-en">Get in <span class="font-cursive">Touch</span></span>
+                                <span class="lang-bn">যোগাযোগ <span class="font-cursive">করুন</span></span>
+                            </h2>
+                            <form class="contact-form" id="contactForm" onsubmit="event.preventDefault();">
+                                <div class="input-group">
+                                    <input type="text" id="name" required placeholder=" ">
+                                    <label for="name">
+                                        <span class="lang-en">Your Name</span>
+                                        <span class="lang-bn">আপনার নাম</span>
+                                    </label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="email" id="email" required placeholder=" ">
+                                    <label for="email">
+                                        <span class="lang-en">Your Email</span>
+                                        <span class="lang-bn">আপনার ইমেল</span>
+                                    </label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="tel" id="phone" required placeholder=" ">
+                                    <label for="phone">
+                                        <span class="lang-en">Phone Number</span>
+                                        <span class="lang-bn">ফোন নম্বর</span>
+                                    </label>
+                                </div>
+                                <div class="input-group">
+                                    <textarea id="message" required placeholder=" " rows="4"></textarea>
+                                    <label for="message">
+                                        <span class="lang-en">Your Requirements / Questions</span>
+                                        <span class="lang-bn">আপনার জিজ্ঞাসা বা প্রয়োজনীয় তথ্য</span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="submit-btn">
+                                    <span class="lang-en">Send Message</span>
+                                    <span class="lang-bn">বার্তা পাঠান</span>
+                                    <svg class="submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </form>
+
+                            <div class="contact-info-direct">
+                                <span class="lang-en">Call / WhatsApp directly: <a
+                                        href="tel:9062833635">9062833635</a> | Email: <a
+                                        href="mailto:feathersfamily@gmail.com">feathersfamily@gmail.com</a></span>
+                                <span class="lang-bn">সরাসরি কল বা হোয়াটসঅ্যাপ করুন: <a
+                                        href="tel:9062833635">৯০৬২৮৩৩৬৩৫</a> | ইমেল: <a
+                                        href="mailto:feathersfamily@gmail.com">feathersfamily@gmail.com</a></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="site-footer">
+                    <div class="container">
+                        <div class="footer-grid">
+                            <div class="footer-info">
+                                <h3 class="footer-name">Feather's Family</h3>
+                                <p class="footer-desc">
+                                    <span class="lang-en">An avian care, breeding &amp; conservation foundation founded
+                                        by Jayanta Hait. Dedicated to ethical bird keeping, wildlife conservation,
+                                        and animal welfare with 16+ years of experience.</span>
+                                    <span class="lang-bn">জয়ন্ত হাইত দ্বারা প্রতিষ্ঠিত একটি পাখি যত্ন, প্রজনন ও সংরক্ষণ
+                                        ফাউন্ডেশন। ১৬+ বছরের অভিজ্ঞতা সহ নৈতিক পাখি পালন, বন্যপ্রাণী সংরক্ষণ ও প্রাণী
+                                        কল্যাণে নিবেদিত।</span>
+                                </p>
+                            </div>
+                            <div class="footer-links">
+                                <h4 class="footer-heading">
+                                    <span class="lang-en">Navigation</span>
+                                    <span class="lang-bn">ন্যাভিগেশন</span>
+                                </h4>
+                                <a href="#hero">
+                                    <span class="lang-en">Home</span>
+                                    <span class="lang-bn">হোম</span>
+                                </a>
+                                <a href="#birds-section">
+                                    <span class="lang-en">Birds</span>
+                                    <span class="lang-bn">পাখি</span>
+                                </a>
+                                <a href="#rats-section">
+                                    <span class="lang-en">Lab Rats</span>
+                                    <span class="lang-bn">ল্যাব ইঁদুর</span>
+                                </a>
+                                <a href="#training">
+                                    <span class="lang-en">Training</span>
+                                    <span class="lang-bn">প্রশিক্ষণ</span>
+                                </a>
+                            </div>
+                            <div class="footer-social">
+                                <h4 class="footer-heading">
+                                    <span class="lang-en">Contact</span>
+                                    <span class="lang-bn">যোগাযোগ</span>
+                                </h4>
+                                <a href="tel:9062833635">9062833635</a>
+                                <a href="mailto:feathersfamily@gmail.com">feathersfamily@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; 2026 Feather's Family Foundation. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Fullscreen Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay"></div>
+        <button class="lightbox-close hover-target" aria-label="Close">
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+        </button>
+        <div class="lightbox-content">
+            <div class="lightbox-img-container">
+                <img class="lightbox-img" src="" alt="Expanded View">
+                <div class="lightbox-loader"></div>
+            </div>
+            <div class="lightbox-metadata">
+                <h3 class="meta-title"></h3>
+                <div class="meta-details">
+                    <span class="meta-loc"></span>
+                    <span class="meta-cam"></span>
+                    <span class="meta-year"></span>
+                </div>
+            </div>
+
+            <div class="lightbox-nav">
+                <button class="nav-prev hover-target" aria-label="Previous">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button class="nav-next hover-target" aria-label="Next">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="threeScene.js"></script>
+    <script src="cloudinary.js"></script>
+    <script src="gallery.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

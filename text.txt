@@ -1,0 +1,21 @@
+1. modify the website for a bird keeper and seller named Jayanta Hait
+2. 12 years of experience in bird care and conservation.
+3. his contact number is 9062833635.
+4. he deals with all kind of birds except Indian birds.
+5. he also deals with white rats made for lab testing purpose.
+6. he also sells birds and provides training on bird keeping and bird care.
+7. he wants a modern and professional website for his business.
+8. the website should be about birds and rat keeping. and bird and rat selling.
+9.he also provides training on bird keeping and bird care.
+10. the website should be in two languages, English and Bengali.
+11. the website should have a modern and professional look.
+12. the website should be responsive on all devices.
+13. the color scheme of the website should be black and white.
+14. his contact number is 9062833635.
+15. dont change the image fetching algorithm from cloudinary.
+16. in the birds section, there should be subcategories for each type of bird.
+17. in the rats section, there should be subcategories for each type of rat.
+18. each subcategory should have a grid of images.
+19. in the training section, there should be information about the training program.
+20. in the contact section, there should be a form to contact him.
+21. He is also an animal lover. 
